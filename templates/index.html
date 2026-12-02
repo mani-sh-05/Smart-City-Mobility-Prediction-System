@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚦 Smart City Analytics Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-city brand-icon"></i>
+                <div class="brand-text">
+                    <h2>SmartCity</h2>
+                    <span>Analytics Hub</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-target="home">
+                    <i class="fa-solid fa-house"></i> <span>Home</span>
+                </a>
+               
+                <a href="#" class="menu-item" data-target="modules">
+                    <i class="fa-solid fa-cubes"></i> <span>ML Modules</span>
+                </a>
+                <a href="#" class="menu-item" data-target="comparison">
+                    <i class="fa-solid fa-scale-balanced"></i> <span>Model Comparison</span>
+                </a>
+                <a href="#" class="menu-item" data-target="history">
+                    <i class="fa-solid fa-history"></i> <span>Prediction History</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p><i class="fa-solid fa-circle-check status-online"></i> Connected</p>
+                <span class="version">v1.2.0</span>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-title">
+                    <h1 id="page-title">Home</h1>
+                    <p id="page-subtitle">Welcome to the AI-powered Smart City Analytics Hub</p>
+                </div>
+                <div class="header-actions">
+                    <div class="time-widget">
+                        <i class="fa-solid fa-clock"></i>
+                        <span id="current-time">--:--:--</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- CONTENT SECTIONS -->
+            <div class="content-wrapper">
+                
+                <!-- SECTION 1: HOME -->
+                <section id="section-home" class="content-section active">
+                    <div class="hero-card">
+                        <div class="hero-content">
+                            <h2>Revolutionizing Urban Management with Machine Learning</h2>
+                            <p>Predict, analyze, and optimize city operations using multi-model AI algorithms. Our dashboard integrates advanced predictive services for traffic, parking, emergency services, and public transit to support data-driven municipal operations.</p>
+                            <button class="btn btn-primary btn-large btn-ripple" onclick="switchTab('modules')">
+                                <i class="fa-solid fa-rocket"></i> Get Started
+                            </button>
+                        </div>
+                        <div class="hero-visual">
+                            <i class="fa-solid fa-tree-city city-bg-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <h3 class="section-title"><i class="fa-solid fa-list-check"></i> Platform Modules</h3>
+                    <div class="modules-intro-grid">
+                        <div class="intro-card" onclick="openModule('traffic')">
+                            <div class="card-icon bg-blue"><i class="fa-solid fa-car"></i></div>
+                            <h4>Traffic Congestion</h4>
+                            <p>Predict traffic density levels based on vehicle counts, temporal indices, and weather configurations using classifiers.</p>
+                            <span class="badge badge-classification">Classification</span>
+                        </div>
+                        <div class="intro-card" onclick="openModule('parking')">
+                            <div class="card-icon bg-green"><i class="fa-solid fa-square-parking"></i></div>
+                            <h4>Parking Availability</h4>
+                            <p>Forecast parking occupancy rates and available bays across distinct districts using multi-model regressors.</p>
+                            <span class="badge badge-regression">Regression</span>
+                        </div>
+                        <div class="intro-card" onclick="openModule('accident')">
+                            <div class="card-icon bg-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <h4>Accident Severity</h4>
+                            <p>Estimate the severity rating of road accidents to allocate response units and deploy traffic diversion tactics.</p>
+                            <span class="badge badge-classification">Classification</span>
+                        </div>
+                        <div class="intro-card" onclick="openModule('transport')">
+                            <div class="card-icon bg-yellow"><i class="fa-solid fa-bus"></i></div>
+                            <h4>Transport Delay</h4>
+                            <p>Determine expected delays for public transit routes based on stops, weather, passenger counts, and distances.</p>
+                            <span class="badge badge-regression">Regression</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="section-title"><i class="fa-solid fa-chart-simple"></i> System Metrics Summary</h3>
+                    <div class="stats-counter-grid">
+                        <div class="stats-card">
+                            <div class="stats-value" id="stat-total-predictions">0</div>
+                            <div class="stats-label">Total Predictions Made</div>
+                            <div class="stats-trend text-success"><i class="fa-solid fa-arrow-trend-up"></i> Local Logs</div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="stats-value">16</div>
+                            <div class="stats-label">Trained Models Available</div>
+                            <div class="stats-trend text-blue"><i class="fa-solid fa-gears"></i> 4 per Module</div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="stats-value">94.8%</div>
+                            <div class="stats-label">Top Model Accuracy</div>
+                            <div class="stats-trend text-success"><i class="fa-solid fa-award"></i> Random Forest</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- SECTION 2: DASHBOARD -->
+                <section id="section-dashboard" class="content-section">
+                    <!-- Realtime KPI widgets -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span>Traffic Avg Speed</span>
+                                <i class="fa-solid fa-gauge text-blue"></i>
+                            </div>
+                            <div class="kpi-body">
+                                <h3>42.8 <span class="unit">km/h</span></h3>
+                                <span class="kpi-footer text-success"><i class="fa-solid fa-circle-up"></i> +4.2% vs last hour</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span>Parking Spaces Available</span>
+                                <i class="fa-solid fa-square-parking text-success"></i>
+                            </div>
+                            <div class="kpi-body">
+                                <h3>328 <span class="unit">slots</span></h3>
+                                <span class="kpi-footer text-warning"><i class="fa-solid fa-circle-down"></i> -12.4% occupied area</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span>Accidents Logged Today</span>
+                                <i class="fa-solid fa-shield-halved text-danger"></i>
+                            </div>
+                            <div class="kpi-body">
+                                <h3>14 <span class="unit">incidents</span></h3>
+                                <span class="kpi-footer text-success"><i class="fa-solid fa-circle-down"></i> -22% vs yesterday</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span>Transit Service Delay</span>
+                                <i class="fa-solid fa-clock text-warning"></i>
+                            </div>
+                            <div class="kpi-body">
+                                <h3>6.4 <span class="unit">mins avg</span></h3>
+                                <span class="kpi-footer text-success"><i class="fa-solid fa-circle-down"></i> On-schedule (Green)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dashboard Charts grid -->
+                    <div class="charts-grid">
+                        <div class="chart-container card">
+                            <h4><i class="fa-solid fa-traffic-light"></i> Traffic Congestion Distribution</h4>
+                            <div class="canvas-wrapper">
+                                <canvas id="chart-traffic"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container card">
+                            <h4><i class="fa-solid fa-square-parking"></i> Parking Occupancy by District</h4>
+                            <div class="canvas-wrapper">
+                                <canvas id="chart-parking"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container card">
+                            <h4><i class="fa-solid fa-triangle-exclamation"></i> Accident Severity Breakdown</h4>
+                            <div class="canvas-wrapper">
+                                <canvas id="chart-accident"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container card">
+                            <h4><i class="fa-solid fa-bus"></i> Transport Route Delay trends (Mins)</h4>
+                            <div class="canvas-wrapper">
+                                <canvas id="chart-transport"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- SECTION 3: MODULE SELECTION -->
+                <section id="section-modules" class="content-section">
+                    <div class="modules-deck">
+                        <div class="module-deck-card" onclick="openModule('traffic')">
+                            <div class="deck-icon icon-blue"><i class="fa-solid fa-car"></i></div>
+                            <h3>Traffic Congestion Prediction</h3>
+                            <p>Identify whether traffic congestion levels will be Low, Medium, or High. Optimizes urban traffic lights, reduces idle times, and plans secondary routes.</p>
+                            <ul class="features-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Inputs Speed, Counts, Weather & temporal features</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Fits 4 classification models</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Provides automated routing suggestions</li>
+                            </ul>
+                            <button class="btn btn-blue btn-block">Launch Prediction Form</button>
+                        </div>
+                        
+                        <div class="module-deck-card" onclick="openModule('parking')">
+                            <div class="deck-icon icon-green"><i class="fa-solid fa-square-parking"></i></div>
+                            <h3>Parking Occupancy Prediction</h3>
+                            <p>Predict the percentage occupancy and available parking slots by district. Useful for parking management systems, congestion alerts, and rate scaling.</p>
+                            <ul class="features-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Estimates Occupancy Percentage & Slot count</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Leverages location and events data</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Recommends overflow parking directions</li>
+                            </ul>
+                            <button class="btn btn-green btn-block">Launch Prediction Form</button>
+                        </div>
+                        
+                        <div class="module-deck-card" onclick="openModule('accident')">
+                            <div class="deck-icon icon-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <h3>Road Accident Severity</h3>
+                            <p>Predict whether a potential road accident will result in Minor, Moderate, or Severe consequences to schedule EMS responders and diversions.</p>
+                            <ul class="features-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Inputs road safety, age and weather metrics</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Supports Random Forest, XGBoost & more</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Triggers rapid medical dispatch guidelines</li>
+                            </ul>
+                            <button class="btn btn-red btn-block">Launch Prediction Form</button>
+                        </div>
+                        
+                        <div class="module-deck-card" onclick="openModule('transport')">
+                            <div class="deck-icon icon-yellow"><i class="fa-solid fa-bus"></i></div>
+                            <h3>Public Transport Delays</h3>
+                            <p>Forecast public transport route arrival delays in minutes. Direct integration for transit planning, bus bunching preventions, and alerts.</p>
+                            <ul class="features-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Regressive prediction of delay duration</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Routes, passenger counts & stop details</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Generates dispatch adjustment rules</li>
+                            </ul>
+                            <button class="btn btn-yellow btn-block">Launch Prediction Form</button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- SECTION 4: PREDICTION FORM -->
+                <section id="section-predict" class="content-section">
+                    <div class="predict-layout">
+                        <!-- Left Panel: The Input Form -->
+                        <div class="card predict-form-container">
+                            <div class="form-header">
+                                <span class="back-link" onclick="switchTab('modules')"><i class="fa-solid fa-arrow-left"></i> Back to modules</span>
+                                <h3 id="form-module-title">Traffic Prediction</h3>
+                                <p id="form-module-desc">Enter feature parameters to run the predictive analysis.</p>
+                            </div>
+                            
+                            <form id="prediction-form" onsubmit="handlePredictionSubmit(event)">
+                                <div class="form-grid" id="dynamic-form-fields">
+                                    <!-- Dynamic fields injected here by JS -->
+                                </div>
+                                
+                                <div class="model-selection-group">
+                                    <label for="select-ml-model"><i class="fa-solid fa-gears"></i> Select Machine Learning Model</label>
+                                    <select id="select-ml-model" class="form-control" required>
+                                        <!-- Dynamic model selection options injected here by JS -->
+                                    </select>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary btn-block btn-ripple" id="btn-predict-submit">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Execute Prediction
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Right Panel: Results display -->
+                        <div class="card predict-result-container" id="prediction-result-panel">
+                            <div class="result-placeholder" id="result-placeholder">
+                                <i class="fa-solid fa-brain placeholder-icon animate-pulse"></i>
+                                <h4>Awaiting Input Parameters</h4>
+                                <p>Fill out the parameters on the left and click "Execute Prediction" to view the artificial intelligence metrics and recommendations.</p>
+                            </div>
+                            
+                            <div class="result-content d-none" id="result-content-box">
+                                <div class="result-header">
+                                    <div class="badge badge-success" id="result-badge-model">Random Forest</div>
+                                    <span class="result-time" id="result-timestamp">2026-07-17 08:30:00</span>
+                                </div>
+                                
+                                <div class="result-main">
+                                    <span class="result-label">Prediction Result</span>
+                                    <h2 class="result-value" id="result-prediction-value">Medium Traffic</h2>
+                                    
+                                    <!-- Confidence block for classification -->
+                                    <div class="confidence-container" id="result-confidence-box">
+                                        <div class="confidence-text">
+                                            <span>Confidence Score</span>
+                                            <strong id="result-confidence-pct">85.4%</strong>
+                                        </div>
+                                        <div class="confidence-bar-bg">
+                                            <div class="confidence-bar-fill bg-blue" id="result-confidence-bar" style="width: 85.4%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Parking details block -->
+                                    <div class="parking-details-block d-none" id="result-parking-details">
+                                        <div class="parking-stat">
+                                            <span class="stat-num" id="result-parking-occupied">--</span>
+                                            <span class="stat-label">Occupied Slots</span>
+                                        </div>
+                                        <div class="parking-stat">
+                                            <span class="stat-num" id="result-parking-free">--</span>
+                                            <span class="stat-label">Free Slots</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="result-recommendation card-inner">
+                                    <h5><i class="fa-solid fa-lightbulb text-warning"></i> AI Actionable Recommendation</h5>
+                                    <p id="result-recommendation-text">Adjust signaling cycle timers by +15s. Reroute backup transport units.</p>
+                                </div>
+                                
+                                <div class="result-footer">
+                                    <button class="btn btn-secondary btn-block" onclick="savePredictionToHistory()">
+                                        <i class="fa-solid fa-bookmark"></i> Save to Local History
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="loading-overlay d-none" id="result-loading">
+                                <div class="spinner"></div>
+                                <p>Processing prediction through ML model...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- SECTION 5: MODEL COMPARISON -->
+                <section id="section-comparison" class="content-section">
+                    <div class="tabs-control">
+                        <button class="tab-btn active" onclick="switchComparisonTab('traffic')"><i class="fa-solid fa-car"></i> Traffic</button>
+                        <button class="tab-btn" onclick="switchComparisonTab('parking')"><i class="fa-solid fa-square-parking"></i> Parking</button>
+                        <button class="tab-btn" onclick="switchComparisonTab('accident')"><i class="fa-solid fa-triangle-exclamation"></i> Accident</button>
+                        <button class="tab-btn" onclick="switchComparisonTab('transport')"><i class="fa-solid fa-bus"></i> Transit Delay</button>
+                    </div>
+                    
+                    <div class="comparison-card card">
+                        <div class="comparison-header">
+                            <h4 id="comparison-tab-title">Traffic Congestion Models (Classification)</h4>
+                            <span class="badge badge-success" id="comparison-best-badge">Best Model: Random Forest</span>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="comparison-table">
+                                <thead id="comparison-table-head">
+                                    <!-- Table headers injected here by JS based on module type -->
+                                </thead>
+                                <tbody id="comparison-table-body">
+                                    <!-- Table records injected here by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="card comparison-chart-card">
+                        <h4><i class="fa-solid fa-chart-column"></i> Accuracy / R² Score Comparison</h4>
+                        <div class="canvas-wrapper-large">
+                            <canvas id="chart-model-comparison"></canvas>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- SECTION 6: PREDICTION HISTORY -->
+                <section id="section-history" class="content-section">
+                    <div class="history-controls card">
+                        <div class="search-box-wrapper">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="history-search" class="form-control" placeholder="Search saved predictions (e.g. Medium, Route 101, Random Forest)..." oninput="renderHistory()">
+                        </div>
+                        
+                        <div class="history-actions-group">
+                            <select id="history-filter-module" class="form-control" onchange="renderHistory()">
+                                <option value="all">All Modules</option>
+                                <option value="traffic">Traffic Congestion</option>
+                                <option value="parking">Parking Occupancy</option>
+                                <option value="accident">Accident Severity</option>
+                                <option value="transport">Public Transport Delay</option>
+                            </select>
+                            <button class="btn btn-danger" onclick="clearHistory()"><i class="fa-solid fa-trash-can"></i> Clear History</button>
+                        </div>
+                    </div>
+                    
+                    <div class="history-list" id="history-list-container">
+                        <!-- History items injected here by JS -->
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+    
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

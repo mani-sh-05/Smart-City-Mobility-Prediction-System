@@ -1,0 +1,122 @@
+{
+    "traffic": {
+        "Random Forest": {
+            "Accuracy": 0.779,
+            "Precision": 0.7973,
+            "Recall": 0.779,
+            "F1_Score": 0.7672,
+            "RMSE": 0.0
+        },
+        "Gradient Boosting": {
+            "Accuracy": 0.786,
+            "Precision": 0.8139,
+            "Recall": 0.786,
+            "F1_Score": 0.7942,
+            "RMSE": 0.0
+        },
+        "Extra Trees": {
+            "Accuracy": 0.666,
+            "Precision": 0.6219,
+            "Recall": 0.666,
+            "F1_Score": 0.6213,
+            "RMSE": 0.0
+        },
+        "Decision Tree": {
+            "Accuracy": 0.786,
+            "Precision": 0.8115,
+            "Recall": 0.786,
+            "F1_Score": 0.7944,
+            "RMSE": 0.0
+        }
+    },
+    "parking": {
+        "Gradient Boosting": {
+            "R2_Score": -0.0453,
+            "MAE": 24.8606,
+            "MSE": 845.0882,
+            "RMSE": 29.0704,
+            "Accuracy": -0.0453
+        },
+        "Random Forest": {
+            "R2_Score": -0.0327,
+            "MAE": 24.7731,
+            "MSE": 834.887,
+            "RMSE": 28.8944,
+            "Accuracy": -0.0327
+        },
+        "Extra Trees": {
+            "R2_Score": -0.1103,
+            "MAE": 25.4085,
+            "MSE": 897.6346,
+            "RMSE": 29.9606,
+            "Accuracy": -0.1103
+        },
+        "Decision Tree": {
+            "R2_Score": -0.1431,
+            "MAE": 25.4143,
+            "MSE": 924.1589,
+            "RMSE": 30.4,
+            "Accuracy": -0.1431
+        }
+    },
+    "accident": {
+        "Random Forest": {
+            "Accuracy": 0.6577,
+            "Precision": 0.6454,
+            "Recall": 0.6577,
+            "F1_Score": 0.5973,
+            "RMSE": 0.0
+        },
+        "XGBoost": {
+            "Accuracy": 0.644,
+            "Precision": 0.6229,
+            "Recall": 0.644,
+            "F1_Score": 0.6097,
+            "RMSE": 0.0
+        },
+        "Gradient Boosting": {
+            "Accuracy": 0.6605,
+            "Precision": 0.6505,
+            "Recall": 0.6605,
+            "F1_Score": 0.6085,
+            "RMSE": 0.0
+        },
+        "Decision Tree": {
+            "Accuracy": 0.6455,
+            "Precision": 0.6287,
+            "Recall": 0.6455,
+            "F1_Score": 0.6004,
+            "RMSE": 0.0
+        }
+    },
+    "transport": {
+        "XGBoost": {
+            "R2_Score": 0.8724,
+            "MAE": 3.7366,
+            "MSE": 25.5713,
+            "RMSE": 5.0568,
+            "Accuracy": 0.8724
+        },
+        "Random Forest": {
+            "R2_Score": 0.8626,
+            "MAE": 3.9765,
+            "MSE": 27.548,
+            "RMSE": 5.2486,
+            "Accuracy": 0.8626
+        },
+        "Gradient Boosting": {
+            "R2_Score": 0.891,
+            "MAE": 3.4743,
+            "MSE": 21.8496,
+            "RMSE": 4.6744,
+            "Accuracy": 0.891
+        },
+        "Extra Trees": {
+            "R2_Score": 0.8543,
+            "MAE": 4.1285,
+            "MSE": 29.2081,
+            "RMSE": 5.4045,
+            "Accuracy": 0.8543
+        }
+    }
+}
